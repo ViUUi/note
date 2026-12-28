@@ -1,6 +1,6 @@
-// ToothPaste v3.0.0 Strict Offline Cache-First Service Worker
+// ToothPaste v3.0.0 Strict Offline Cache-First Service Worker (v2 - CSS fix)
 // No autoUpdate, no external URL caching, works on any subpath (e.g. github.io/<repo>/).
-const CACHE_NAME = 'toothpaste-v3-offline-v1';
+const CACHE_NAME = 'toothpaste-v3-offline-v2';
 const ASSETS = [
   './',
   './index.html',
@@ -10,6 +10,7 @@ const ASSETS = [
 ];
 
 self.addEventListener('install', (event) => {
+  self.skipWaiting();
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS))
   );
