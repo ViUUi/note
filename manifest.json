@@ -1,7 +1,7 @@
 {
-  "name": "ToothPaste",
+  "name": "ToothPaste 离线版",
   "short_name": "ToothPaste",
-  "description": "Offline BLE-to-USB-HID Password Input",
+  "description": "离线蓝牙加密输入器",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

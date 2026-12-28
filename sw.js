@@ -1,6 +1,5 @@
-// ToothPaste v3.0.0 Strict Offline Cache-First Service Worker (v2 - CSS fix)
-// No autoUpdate, no external URL caching, works on any subpath (e.g. github.io/<repo>/).
-const CACHE_NAME = 'toothpaste-v3-offline-v2';
+// ToothPaste v3.0.0 Hardened Offline Cache-First Service Worker (v5 - Chinese UI)
+const CACHE_NAME = 'toothpaste-v3-offline-zh-v5';
 const ASSETS = [
   './',
   './index.html',
@@ -35,7 +34,7 @@ self.addEventListener('fetch', (event) => {
       if (event.request.mode === 'navigate') {
         return caches.match('./index.html');
       }
-      return fetch(event.request);
+      return fetch(event.request).catch(() => new Response('', { status: 404 }));
     })
   );
 });
